@@ -1,0 +1,153 @@
+/* ====================================
+   Product Card
+   ==================================== */
+
+.product-card {
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.5s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-img {
+  aspect-ratio: 4 / 5;
+  background: var(--bg-secondary);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+  border-radius: 8px;
+  transition: box-shadow 0.3s;
+}
+
+.product-card:hover .product-img {
+  box-shadow: var(--shadow);
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: var(--color-primary);
+  color: var(--color-accent);
+  font-weight: 700;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.product-img svg {
+  width: 60%;
+  height: 60%;
+  transition: transform 0.3s;
+}
+
+.product-card:hover .product-img svg {
+  transform: scale(1.05);
+}
+
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--color-accent);
+  margin-bottom: 0.3rem;
+}
+
+.product-desc {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  font-weight: 300;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.product-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+.add-btn {
+  padding: 0.5rem 1.1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 4px;
+}
+
+.add-btn:hover {
+  background: var(--color-accent);
+  color: var(--bg-primary);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.add-btn.added {
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  border-color: var(--color-primary);
+}
+
+/* ====================================
+   Mobile Responsive
+   ==================================== */
+@media (max-width: 640px) {
+  .product-name {
+    font-size: 0.95rem;
+  }
+
+  .product-desc {
+    font-size: 0.78rem;
+  }
+
+  .add-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+}
